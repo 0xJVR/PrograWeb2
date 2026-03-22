@@ -16,8 +16,12 @@
 
   let deleteTarget = $state(null);
 
+  let loaded = false;
   $effect(() => {
-    store.loadProducts();
+    if (!loaded) {
+      loaded = true;
+      store.loadProducts();
+    }
   });
 
   function handleEdit(product) {
@@ -60,10 +64,38 @@
         <ProductSkeleton />
       {:else}
         <ProductList
-          products={store.filteredProducts}
+          products={store.paginatedProducts}
           onEdit={auth.isAdmin ? handleEdit : undefined}
           onDelete={auth.isAdmin ? handleDeleteClick : undefined}
         />
+
+        {#if store.totalPages > 1}
+          <div class="pagination">
+            <button
+              class="page-btn"
+              disabled={store.currentPage <= 1}
+              onclick={() => store.setPage(store.currentPage - 1)}
+            >
+              Anterior
+            </button>
+            {#each Array.from({ length: store.totalPages }, (_, i) => i + 1) as page}
+              <button
+                class="page-btn"
+                class:active={page === store.currentPage}
+                onclick={() => store.setPage(page)}
+              >
+                {page}
+              </button>
+            {/each}
+            <button
+              class="page-btn"
+              disabled={store.currentPage >= store.totalPages}
+              onclick={() => store.setPage(store.currentPage + 1)}
+            >
+              Siguiente
+            </button>
+          </div>
+        {/if}
       {/if}
     </div>
 
@@ -94,5 +126,38 @@
   }
   .page-header h1 {
     font-size: 1.5rem;
+  }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .page-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .page-btn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: var(--color-primary-dim);
+  }
+  .page-btn.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    font-weight: 600;
+  }
+  .page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 </style>

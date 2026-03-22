@@ -11,6 +11,8 @@
   let price = $state(initialData?.price ?? '');
   // svelte-ignore state_referenced_locally
   let description = $state(initialData?.description || '');
+  // svelte-ignore state_referenced_locally
+  let active = $state(initialData?.active !== false);
   let imageFile = $state(null);
   let errors = $state({});
   // svelte-ignore state_referenced_locally
@@ -25,6 +27,7 @@
     formData.append('name', name.trim());
     formData.append('price', Number(price));
     formData.append('description', description.trim());
+    formData.append('active', active);
     if (imageFile) formData.append('image', imageFile);
 
     onSave(formData);
@@ -69,6 +72,16 @@
     {#if errors.description}
       <span class="error">{errors.description}</span>
     {/if}
+  </div>
+  <div class="field checkbox-field">
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        checked={active}
+        onchange={(e) => active = e.target.checked}
+      />
+      <span>Producto activo</span>
+    </label>
   </div>
   <div class="field">
     <label class="label">
@@ -138,6 +151,24 @@
   }
   .textarea.has-error { border-color: var(--color-accent); }
   .error { font-size: 0.8rem; color: var(--color-accent); }
+  .checkbox-field {
+    flex-direction: row;
+    align-items: center;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+  .checkbox-label input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
   .file-input {
     font-size: 0.9rem;
   }

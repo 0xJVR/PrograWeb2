@@ -16,9 +16,11 @@
   let product = $state(null);
   let loading = $state(true);
   let showDeleteModal = $state(false);
+  let lastLoadedId = null;
 
   $effect(() => {
-    if (params.id) {
+    if (params.id && params.id !== lastLoadedId) {
+      lastLoadedId = params.id;
       loadProduct(params.id);
     }
   });

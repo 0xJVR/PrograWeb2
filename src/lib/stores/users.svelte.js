@@ -21,6 +21,25 @@ async function loadUsers() {
   }
 }
 
+async function createUser(userData) {
+  loading = true;
+  error = null;
+  try {
+    const data = await userService.create(userData);
+    if (data) {
+      const newUser = data.user || data;
+      users = [...users, newUser];
+      return newUser;
+    }
+  } catch (err) {
+    error = err.message;
+    throw err;
+  } finally {
+    loading = false;
+  }
+  return null;
+}
+
 async function updateUser(id, userData) {
   loading = true;
   try {
@@ -69,6 +88,7 @@ export function getUsers() {
     get adminCount() { return adminCount; },
     get regularUserCount() { return regularUserCount; },
     loadUsers,
+    createUser,
     updateUser,
     deleteUser,
     changeRole

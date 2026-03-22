@@ -10,6 +10,8 @@ let filters = $state({
   minPrice: '',
   maxPrice: ''
 });
+let currentPage = $state(1);
+const pageSize = 6;
 
 let filteredProducts = $derived(() => {
   let result = products;
@@ -35,6 +37,14 @@ let categories = $derived(() => {
 });
 
 let productCount = $derived(products.length);
+
+let totalPages = $derived(() => Math.max(1, Math.ceil(filteredProducts().length / pageSize)));
+
+let paginatedProducts = $derived(() => {
+  const filtered = filteredProducts();
+  const start = (currentPage - 1) * pageSize;
+  return filtered.slice(start, start + pageSize);
+});
 
 async function loadProducts() {
   loading = true;
@@ -125,6 +135,11 @@ async function deleteProduct(id) {
 
 function setFilters(newFilters) {
   filters = { ...filters, ...newFilters };
+  currentPage = 1;
+}
+
+function setPage(page) {
+  currentPage = page;
 }
 
 export function getProducts() {
@@ -137,11 +152,15 @@ export function getProducts() {
     get error() { return error; },
     get filters() { return filters; },
     get productCount() { return productCount; },
+    get paginatedProducts() { return paginatedProducts(); },
+    get totalPages() { return totalPages(); },
+    get currentPage() { return currentPage; },
     loadProducts,
     getProduct,
     createProduct,
     updateProduct,
     deleteProduct,
-    setFilters
+    setFilters,
+    setPage
   };
 }

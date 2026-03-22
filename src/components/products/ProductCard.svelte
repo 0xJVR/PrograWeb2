@@ -26,7 +26,12 @@
     </div>
     <div class="card-body">
       <h3 class="card-title">{product.name}</h3>
-      <p class="card-price">{formatPrice(product.price)}</p>
+      <div class="card-meta">
+        <p class="card-price">{formatPrice(product.price)}</p>
+        <span class="status-badge" class:active={product.active !== false} class:inactive={product.active === false}>
+          {product.active !== false ? 'Activo' : 'Inactivo'}
+        </span>
+      </div>
       {#if product.description}
         <p class="card-desc">{product.description.slice(0, 80)}{product.description.length > 80 ? '...' : ''}</p>
       {/if}
@@ -103,6 +108,29 @@
     font-weight: 700;
     color: var(--color-primary);
     margin-bottom: 0.5rem;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .status-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-badge.active {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--color-success);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+  }
+  .status-badge.inactive {
+    background: rgba(255, 51, 85, 0.1);
+    color: var(--color-danger);
+    border: 1px solid rgba(255, 51, 85, 0.3);
   }
   .card-desc {
     font-size: 0.85rem;

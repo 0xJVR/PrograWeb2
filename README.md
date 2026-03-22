@@ -115,7 +115,7 @@ src/
 | Archivo | Variable | Descripción |
 |---------|----------|-------------|
 | auth.svelte.js | token, user, loading, error | Estado de autenticación |
-| products.svelte.js | products, selectedProduct, loading, error, filters | Estado de productos |
+| products.svelte.js | products, selectedProduct, loading, error, filters, currentPage | Estado de productos |
 | users.svelte.js | users, loading, error | Estado de usuarios (admin) |
 | toast.svelte.js | toasts | Notificaciones activas |
 
@@ -128,6 +128,8 @@ src/
 | products.svelte.js | filteredProducts | products + filters | Productos filtrados |
 | products.svelte.js | categories | products | Categorías únicas |
 | products.svelte.js | productCount | products | Total de productos |
+| products.svelte.js | totalPages | filteredProducts, pageSize | Páginas totales de paginación |
+| products.svelte.js | paginatedProducts | filteredProducts, currentPage | Productos de la página actual |
 | users.svelte.js | userCount, adminCount, regularUserCount | users | Contadores por rol |
 | Navbar.svelte | currentPath | router.location | Resaltado de nav activo |
 
@@ -135,11 +137,11 @@ src/
 | Archivo | Efecto | Descripción |
 |---------|--------|-------------|
 | auth.svelte.js | Persistencia localStorage | Sincroniza token con localStorage |
-| Products.svelte | Carga inicial | Carga productos al montar |
-| AdminUsers.svelte | Carga usuarios | Carga usuarios al montar |
+| Products.svelte | Carga inicial | Carga productos al montar (protegido contra duplicación) |
+| AdminUsers.svelte | Carga usuarios | Carga usuarios al montar (protegido contra duplicación) |
 | ProtectedRoute.svelte | Redirección | Redirige si no autenticado/autorizado |
-| ProductDetailPage.svelte | Carga detalle | Carga producto por ID |
-| ProductEdit.svelte | Carga producto | Carga producto para edición |
+| ProductDetailPage.svelte | Carga detalle | Carga producto por ID (protegido contra duplicación) |
+| ProductEdit.svelte | Carga producto | Carga producto para edición (protegido contra duplicación) |
 
 ### $props() y callbacks
 | Componente | Props | Callbacks | Descripción |
@@ -186,6 +188,7 @@ src/
 | Método | Endpoint | Descripción | Auth | Rol |
 |--------|----------|-------------|------|-----|
 | GET | /api/admin/users | Listar usuarios | Sí | admin |
+| POST | /api/admin/users | Crear usuario | Sí | admin |
 | PUT | /api/admin/users/:id | Editar usuario/rol | Sí | admin |
 | DELETE | /api/admin/users/:id | Eliminar usuario | Sí | admin |
 
@@ -201,7 +204,7 @@ src/
 - [x] Crear producto (admin) con upload de imagen
 - [x] Editar producto (admin) con precarga de datos
 - [x] Eliminar producto (admin) con confirmación modal
-- [x] Gestión de usuarios (admin): listar, cambiar rol, eliminar
+- [x] Gestión de usuarios (admin): listar, crear, cambiar rol, eliminar
 - [x] Perfil de usuario: editar nombre, cambiar contraseña
 - [x] Sistema de notificaciones toast (success, error, warning)
 - [x] Navbar responsive con menú hamburguesa
@@ -210,6 +213,8 @@ src/
 - [x] Validación de formularios con mensajes inline
 - [x] Manejo de errores 401 (logout automático) y 403
 - [x] Página 404
+- [x] Estado activo/inactivo en productos (badge en listado y detalle, toggle en formulario)
+- [x] Paginación en listado de productos con $derived()
 
 ## Decisiones técnicas
 - **svelte-spa-router**: Router ligero y maduro para SPAs Svelte 5 sin SvelteKit. Soporta hash-based routing, parámetros de ruta y navegación programática.

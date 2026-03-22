@@ -18,7 +18,12 @@
   </div>
   <div class="detail-info">
     <h1>{product.name}</h1>
-    <p class="price">{formatPrice(product.price)}</p>
+    <div class="price-row">
+      <p class="price">{formatPrice(product.price)}</p>
+      <span class="status-badge" class:active={product.active !== false} class:inactive={product.active === false}>
+        {product.active !== false ? 'Activo' : 'Inactivo'}
+      </span>
+    </div>
     {#if product.category}
       <span class="badge">{product.category}</span>
     {/if}
@@ -86,6 +91,27 @@
     font-weight: 500;
     width: fit-content;
     border: 1px solid rgba(0, 204, 255, 0.2);
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .status-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+  .status-badge.active {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--color-success);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+  }
+  .status-badge.inactive {
+    background: rgba(255, 51, 85, 0.1);
+    color: var(--color-danger);
+    border: 1px solid rgba(255, 51, 85, 0.3);
   }
   .description {
     color: var(--color-text-muted);
