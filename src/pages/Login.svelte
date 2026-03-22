@@ -71,9 +71,9 @@
   }
   .auth-form {
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
     padding: 2rem;
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
     width: 100%;
     max-width: 400px;
     display: flex;
@@ -84,6 +84,7 @@
     font-size: 1.5rem;
     text-align: center;
     margin-bottom: 0.5rem;
+    color: var(--color-primary);
   }
   .auth-link {
     text-align: center;

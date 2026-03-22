@@ -43,7 +43,8 @@
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -51,7 +52,8 @@
     padding: 1rem;
   }
   .modal {
-    background: var(--color-surface);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
     max-width: 420px;

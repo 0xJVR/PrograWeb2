@@ -48,12 +48,14 @@
   .label {
     font-size: 0.875rem;
     font-weight: 500;
+    color: var(--color-text-muted);
   }
   .select {
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-surface-2);
+    color: var(--color-text);
     outline: none;
   }
   .form-actions {

@@ -61,13 +61,19 @@
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-surface-2);
+    color: var(--color-text);
     font-size: 0.9rem;
     outline: none;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .filter-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.5;
   }
   .filter-input:focus, .filter-select:focus {
-    border-color: var(--color-primary);
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px var(--color-secondary-dim);
   }
   .price-range {
     display: flex;

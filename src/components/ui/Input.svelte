@@ -44,29 +44,36 @@
   .label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--color-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
   }
   .required {
-    color: var(--color-danger);
+    color: var(--color-accent);
   }
   .input {
-    padding: 0.6rem 0.75rem;
+    padding: 0.65rem 0.85rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-surface-2);
     color: var(--color-text);
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition);
     outline: none;
   }
   .input:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px var(--color-primary-dim);
+  }
+  .input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.5;
   }
   .input.has-error {
-    border-color: var(--color-danger);
+    border-color: var(--color-accent);
   }
   .error {
     font-size: 0.8rem;
-    color: var(--color-danger);
+    color: var(--color-accent);
   }
 </style>

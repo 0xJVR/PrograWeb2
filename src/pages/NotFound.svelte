@@ -22,8 +22,10 @@
     text-align: center;
   }
   h1 {
-    font-size: 4rem;
-    color: var(--color-text-muted);
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    text-shadow: 0 0 30px rgba(255, 0, 128, 0.3);
   }
   p {
     color: var(--color-text-muted);

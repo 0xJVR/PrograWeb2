@@ -98,9 +98,9 @@
     flex-direction: column;
     gap: 1rem;
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
     padding: 2rem;
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
     max-width: 600px;
   }
   .field {
@@ -111,27 +111,33 @@
   .label {
     font-size: 0.875rem;
     font-weight: 500;
+    color: var(--color-text-muted);
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.3rem;
   }
-  .required { color: var(--color-danger); }
+  .required { color: var(--color-accent); }
   .textarea {
-    padding: 0.6rem 0.75rem;
+    padding: 0.65rem 0.85rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-surface-2);
+    color: var(--color-text);
     resize: vertical;
     outline: none;
     font-family: inherit;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), box-shadow var(--transition);
   }
   .textarea:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px var(--color-primary-dim);
   }
-  .textarea.has-error { border-color: var(--color-danger); }
-  .error { font-size: 0.8rem; color: var(--color-danger); }
+  .textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+  }
+  .textarea.has-error { border-color: var(--color-accent); }
+  .error { font-size: 0.8rem; color: var(--color-accent); }
   .file-input {
     font-size: 0.9rem;
   }

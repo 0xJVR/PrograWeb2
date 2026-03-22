@@ -38,7 +38,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font-size: 0.85rem;
-    background: var(--color-surface);
+    background: var(--color-surface-2);
+    color: var(--color-text);
   }
   .role-select:disabled {
     opacity: 0.5;

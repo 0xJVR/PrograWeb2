@@ -92,11 +92,11 @@
   }
   .stat {
     font-size: 0.85rem;
-    color: var(--color-text-muted);
-    background: var(--color-surface);
+    color: var(--color-secondary);
+    background: var(--color-secondary-dim);
     padding: 0.35rem 0.75rem;
     border-radius: 999px;
-    border: 1px solid var(--color-border);
+    border: 1px solid rgba(0, 204, 255, 0.2);
   }
   .center { display: flex; justify-content: center; min-height: 30vh; align-items: center; }
 </style>

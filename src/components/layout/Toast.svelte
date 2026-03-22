@@ -33,23 +33,36 @@
     gap: 0.75rem;
     padding: 0.75rem 1rem;
     border-radius: var(--radius);
-    color: white;
     font-size: 0.9rem;
+    font-weight: 500;
     box-shadow: var(--shadow-lg);
     animation: slideIn 0.25s ease;
+    border: 1px solid;
   }
-  .toast-success { background-color: var(--color-success); }
-  .toast-error { background-color: var(--color-danger); }
-  .toast-warning { background-color: var(--color-warning); }
+  .toast-success {
+    background-color: rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.3);
+    color: var(--color-primary);
+  }
+  .toast-error {
+    background-color: rgba(255, 0, 128, 0.1);
+    border-color: rgba(255, 0, 128, 0.3);
+    color: var(--color-accent);
+  }
+  .toast-warning {
+    background-color: rgba(255, 170, 0, 0.1);
+    border-color: rgba(255, 170, 0, 0.3);
+    color: var(--color-warning);
+  }
   .toast-close {
     background: none;
     border: none;
-    color: white;
+    color: inherit;
     font-size: 1.25rem;
     cursor: pointer;
     padding: 0;
     line-height: 1;
-    opacity: 0.8;
+    opacity: 0.7;
   }
   .toast-close:hover { opacity: 1; }
 

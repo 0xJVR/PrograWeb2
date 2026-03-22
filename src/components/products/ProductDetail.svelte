@@ -41,13 +41,13 @@
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow);
   }
   .detail-image {
     min-height: 350px;
-    background: var(--color-bg);
+    background: var(--color-surface-2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -68,21 +68,24 @@
   }
   .detail-info h1 {
     font-size: 1.5rem;
+    color: var(--color-text);
   }
   .price {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-primary);
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
   }
   .badge {
     display: inline-block;
-    background: rgba(37, 99, 235, 0.1);
-    color: var(--color-primary);
+    background: var(--color-secondary-dim);
+    color: var(--color-secondary);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 500;
     width: fit-content;
+    border: 1px solid rgba(0, 204, 255, 0.2);
   }
   .description {
     color: var(--color-text-muted);

@@ -59,7 +59,6 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--shadow);
   }
   .navbar-inner {
     display: flex;
@@ -71,6 +70,10 @@
     font-weight: 700;
     font-size: 1.1rem;
     color: var(--color-primary);
+    text-decoration: none;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+  }
+  .logo:hover {
     text-decoration: none;
   }
   .hamburger {
@@ -87,28 +90,33 @@
     height: 2px;
     background: var(--color-text);
     border-radius: 2px;
+    transition: background var(--transition);
+  }
+  .hamburger:hover .bar {
+    background: var(--color-primary);
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.25rem;
   }
   .nav-links a {
     color: var(--color-text-muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius);
     transition: color var(--transition), background var(--transition);
   }
   .nav-links a:hover {
     color: var(--color-primary);
+    background: var(--color-primary-dim);
     text-decoration: none;
   }
   .nav-links a.active {
     color: var(--color-primary);
-    background: rgba(37, 99, 235, 0.08);
+    background: var(--color-primary-dim);
   }
   .nav-user {
     display: flex;
@@ -119,9 +127,9 @@
     border-left: 1px solid var(--color-border);
   }
   .user-name {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--color-secondary);
   }
   .btn-logout {
     background: none;
@@ -134,8 +142,9 @@
     transition: all var(--transition);
   }
   .btn-logout:hover {
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-dim);
   }
 
   @media (max-width: 768px) {
@@ -151,7 +160,7 @@
       padding: 1rem;
       border-bottom: 1px solid var(--color-border);
       box-shadow: var(--shadow-md);
-      gap: 0.5rem;
+      gap: 0.25rem;
     }
     .nav-links.open { display: flex; }
     .nav-links a {

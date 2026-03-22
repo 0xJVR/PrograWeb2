@@ -127,7 +127,7 @@
 
 <style>
   .page { padding-top: 2rem; padding-bottom: 2rem; }
-  h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  h1 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--color-text); }
   .profile-sections {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -135,13 +135,14 @@
   }
   .card {
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
     padding: 1.5rem;
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow);
   }
   .card h2 {
     font-size: 1.1rem;
     margin-bottom: 1rem;
+    color: var(--color-secondary);
   }
   .card form {
     display: flex;
@@ -156,10 +157,10 @@
   .label {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-text);
+    color: var(--color-text-muted);
   }
   .value {
     font-size: 0.9rem;
-    color: var(--color-text-muted);
+    color: var(--color-text);
   }
 </style>

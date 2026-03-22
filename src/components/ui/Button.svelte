@@ -29,38 +29,43 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6rem 1.2rem;
+    padding: 0.6rem 1.4rem;
     border: none;
     border-radius: var(--radius);
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color var(--transition), opacity var(--transition);
+    transition: all var(--transition);
     white-space: nowrap;
+    letter-spacing: 0.01em;
   }
   .btn:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
   }
   .btn-primary {
     background-color: var(--color-primary);
-    color: white;
+    color: #000;
   }
   .btn-primary:hover:not(:disabled) {
     background-color: var(--color-primary-hover);
+    box-shadow: var(--glow-primary);
   }
   .btn-danger {
-    background-color: var(--color-danger);
-    color: white;
+    background-color: var(--color-accent);
+    color: #fff;
   }
   .btn-danger:hover:not(:disabled) {
-    background-color: var(--color-danger-hover);
+    background-color: var(--color-accent-hover);
+    box-shadow: var(--glow-accent);
   }
   .btn-outline {
     background-color: transparent;
     color: var(--color-text);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-light);
   }
   .btn-outline:hover:not(:disabled) {
-    background-color: var(--color-bg);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+    background-color: var(--color-secondary-dim);
   }
 </style>

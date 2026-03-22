@@ -47,16 +47,17 @@
 <style>
   .card {
     background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: box-shadow var(--transition), transform var(--transition);
+    transition: all 0.25s ease;
     display: flex;
     flex-direction: column;
   }
   .card:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    box-shadow: var(--glow-primary);
+    transform: translateY(-3px);
   }
   .card-link {
     text-decoration: none;
@@ -70,7 +71,7 @@
     width: 100%;
     height: 200px;
     overflow: hidden;
-    background: var(--color-bg);
+    background: var(--color-surface-2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -79,6 +80,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .card:hover .card-img img {
+    transform: scale(1.05);
   }
   .no-image {
     color: var(--color-text-muted);
@@ -91,6 +96,7 @@
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.25rem;
+    color: var(--color-text);
   }
   .card-price {
     font-size: 1.1rem;
