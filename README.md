@@ -1,53 +1,36 @@
-# Frontend Svelte 5 — Portal Productos
+# Frontend Svelte 5 para Portal Productos
 
 ## Descripción
-Frontend SPA construido con Svelte 5 y Vite para el portal de productos e-commerce. Consume la API REST del backend Express/MongoDB existente. Implementa autenticación JWT, CRUD completo de productos, gestión de usuarios (admin) y sistema de notificaciones.
-
-## Requisitos previos
-- Node.js >= 18
-- Backend corriendo en el puerto 3000
-- MongoDB con datos de seed cargados
+SPA construida con Svelte 5 y Vite. Consume la API REST del backend Express/MongoDB del proyecto ([PrograWeb1](https://github.com/0xJVR/PrograWeb1)).
 
 ## Instalación y ejecución
 
-### 1. Instalar dependencias del backend
+### 1. Clonar el repositorio principal con el submódulo de frontend
 ```bash
-cd <raíz-del-repositorio>
-npm install
+git clone --recurse-submodules https://github.com/0xJVR/PrograWeb1
+cd PrograWeb1
 ```
 
-### 2. Configurar variables de entorno del backend
+### 2. Configurar el backend
 ```bash
 cp .env.example .env
-# Editar .env si es necesario:
-# PORT=3000
-# MONGODB_URI=mongodb://localhost:27017/portal-productos
-# JWT_SECRET=tu_clave_secreta_super_segura_cambiala
+# Ajusta el puerto, URI de Mongo o JWT secret
 ```
 
-### 3. Cargar datos de prueba (seed)
+### 3. Instalar dependencias e iniciar el backend
 ```bash
-node src/scripts/seedDatabase.js
+npm install
+node src/scripts/seedDatabase.js   # carga datos de prueba
+npm start                          # escucha en http://localhost:3000
 ```
 
-### 4. Arrancar el backend
-```bash
-npm start
-```
-
-### 5. Instalar dependencias del frontend
+### 4. Instalar dependencias e iniciar el frontend
+En otra terminal, desde la raíz del proyecto:
 ```bash
 cd frontend
 npm install
+npm run dev   # disponible en http://localhost:5173
 ```
-
-### 6. Arrancar el frontend en modo desarrollo
-```bash
-npm run dev
-```
-El frontend estará disponible en `http://localhost:5173`
-
-### 7. Credenciales de prueba
 | Rol | Email | Contraseña |
 |-----|-------|-----------|
 | Admin | admin@test.com | admin123 |
@@ -192,32 +175,25 @@ src/
 | PUT | /api/admin/users/:id | Editar usuario/rol | Sí | admin |
 | DELETE | /api/admin/users/:id | Eliminar usuario | Sí | admin |
 
-## Funcionalidades implementadas
-- [x] Login con validación y manejo de errores
-- [x] Registro de nuevos usuarios
-- [x] Persistencia de sesión con localStorage
-- [x] Restauración automática de sesión al recargar
-- [x] Protección de rutas por autenticación y rol
-- [x] Listado de productos con grid responsive
-- [x] Filtros de productos: búsqueda por nombre, categoría, rango de precio
-- [x] Detalle de producto con imagen
-- [x] Crear producto (admin) con upload de imagen
-- [x] Editar producto (admin) con precarga de datos
-- [x] Eliminar producto (admin) con confirmación modal
-- [x] Gestión de usuarios (admin): listar, crear, cambiar rol, eliminar
-- [x] Perfil de usuario: editar nombre, cambiar contraseña
-- [x] Sistema de notificaciones toast (success, error, warning)
-- [x] Navbar responsive con menú hamburguesa
-- [x] Skeleton loaders durante carga
-- [x] Spinners en botones durante envío
-- [x] Validación de formularios con mensajes inline
-- [x] Manejo de errores 401 (logout automático) y 403
-- [x] Página 404
-- [x] Estado activo/inactivo en productos (badge en listado y detalle, toggle en formulario)
-- [x] Paginación en listado de productos con $derived()
+## Funcionalidades
+
+- Login, registro y persistencia de sesión con localStorage
+- Restauración automática de sesión al recargar
+- Protección de rutas por autenticación y rol
+- Listado de productos con grid responsive y paginación
+- Filtros por nombre, categoría y rango de precio
+- CRUD completo de productos (admin), con upload de imagen
+- Gestión de usuarios (admin): listar, crear, cambiar rol, eliminar
+- Perfil: editar nombre y cambiar contraseña
+- Notificaciones toast (success, error, warning)
+- Navbar responsive con menú hamburguesa
+- Skeleton loaders y spinners durante carga
+- Validación de formularios con mensajes inline
+- Logout automático en errores 401
+
 
 ## Decisiones técnicas
-- **svelte-spa-router**: Router ligero y maduro para SPAs Svelte 5 sin SvelteKit. Soporta hash-based routing, parámetros de ruta y navegación programática.
+- **svelte-spa-router**: Router ligero para SPAs Svelte 5 sin SvelteKit. Soporta hash-based routing, parámetros de ruta y navegación programática.
 - **CSS puro con variables**: Sin dependencias de UI framework. Variables CSS centralizadas para consistencia. Scoped styles en cada componente.
 - **Stores como .svelte.js**: Aprovecha las runes de Svelte 5 ($state, $derived, $effect) fuera de componentes para estado global reactivo.
 - **Fetch wrapper centralizado**: Un solo punto para manejo de tokens, errores HTTP y parsing JSON, evitando duplicación en cada componente.
