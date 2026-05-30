@@ -3,7 +3,6 @@
   import { getAuth } from '../lib/stores/auth.svelte.js';
   import { getToast } from '../lib/stores/toast.svelte.js';
   import { push } from 'svelte-spa-router';
-  import ProtectedRoute from '../components/auth/ProtectedRoute.svelte';
   import ProductList from '../components/products/ProductList.svelte';
   import ProductFilters from '../components/products/ProductFilters.svelte';
   import ProductSkeleton from '../components/products/ProductSkeleton.svelte';
@@ -44,72 +43,68 @@
   }
 </script>
 
-<ProtectedRoute>
-  {#snippet children()}
-    <div class="page container">
-      <div class="page-header">
-        <h1>Productos</h1>
-        {#if auth.isAdmin}
-          <Button onclick={() => push('/products/create')}>Nuevo Producto</Button>
-        {/if}
+<div class="page container">
+  <div class="page-header">
+    <h1>Productos</h1>
+    {#if auth.isAdmin}
+      <Button onclick={() => push('/products/create')}>Nuevo Producto</Button>
+    {/if}
+  </div>
+
+  <ProductFilters
+    filters={store.filters}
+    categories={store.categories}
+    onFilterChange={(f) => store.setFilters(f)}
+  />
+
+  {#if store.loading}
+    <ProductSkeleton />
+  {:else}
+    <ProductList
+      products={store.paginatedProducts}
+      onEdit={auth.isAdmin ? handleEdit : undefined}
+      onDelete={auth.isAdmin ? handleDeleteClick : undefined}
+    />
+
+    {#if store.totalPages > 1}
+      <div class="pagination">
+        <button
+          class="page-btn"
+          disabled={store.currentPage <= 1}
+          onclick={() => store.setPage(store.currentPage - 1)}
+        >
+          Anterior
+        </button>
+        {#each Array.from({ length: store.totalPages }, (_, i) => i + 1) as page}
+          <button
+            class="page-btn"
+            class:active={page === store.currentPage}
+            onclick={() => store.setPage(page)}
+          >
+            {page}
+          </button>
+        {/each}
+        <button
+          class="page-btn"
+          disabled={store.currentPage >= store.totalPages}
+          onclick={() => store.setPage(store.currentPage + 1)}
+        >
+          Siguiente
+        </button>
       </div>
+    {/if}
+  {/if}
+</div>
 
-      <ProductFilters
-        filters={store.filters}
-        categories={store.categories}
-        onFilterChange={(f) => store.setFilters(f)}
-      />
-
-      {#if store.loading}
-        <ProductSkeleton />
-      {:else}
-        <ProductList
-          products={store.paginatedProducts}
-          onEdit={auth.isAdmin ? handleEdit : undefined}
-          onDelete={auth.isAdmin ? handleDeleteClick : undefined}
-        />
-
-        {#if store.totalPages > 1}
-          <div class="pagination">
-            <button
-              class="page-btn"
-              disabled={store.currentPage <= 1}
-              onclick={() => store.setPage(store.currentPage - 1)}
-            >
-              Anterior
-            </button>
-            {#each Array.from({ length: store.totalPages }, (_, i) => i + 1) as page}
-              <button
-                class="page-btn"
-                class:active={page === store.currentPage}
-                onclick={() => store.setPage(page)}
-              >
-                {page}
-              </button>
-            {/each}
-            <button
-              class="page-btn"
-              disabled={store.currentPage >= store.totalPages}
-              onclick={() => store.setPage(store.currentPage + 1)}
-            >
-              Siguiente
-            </button>
-          </div>
-        {/if}
-      {/if}
-    </div>
-
-    <Modal
-      open={deleteTarget !== null}
-      title="Eliminar producto"
-      onconfirm={confirmDelete}
-      oncancel={() => deleteTarget = null}
-      confirmText="Eliminar"
-    >
-      <p>¿Estás seguro de que deseas eliminar <strong>{deleteTarget?.name}</strong>? Esta acción no se puede deshacer.</p>
-    </Modal>
-  {/snippet}
-</ProtectedRoute>
+<Modal
+  open={deleteTarget !== null}
+  title="Eliminar producto"
+  onconfirm={confirmDelete}
+  oncancel={() => deleteTarget = null}
+  confirmText="Eliminar"
+>
+  <p>¿Estás seguro de que deseas eliminar <strong>{deleteTarget?.name}</strong>? Esta acción no se puede deshacer.</p>
+</Modal>
 
 <style>
   .page {

@@ -3,7 +3,6 @@
   import { getAuth } from '../lib/stores/auth.svelte.js';
   import { getToast } from '../lib/stores/toast.svelte.js';
   import { push } from 'svelte-spa-router';
-  import ProtectedRoute from '../components/auth/ProtectedRoute.svelte';
   import ProductDetail from '../components/products/ProductDetail.svelte';
   import Spinner from '../components/ui/Spinner.svelte';
   import Modal from '../components/ui/Modal.svelte';
@@ -47,38 +46,34 @@
   }
 </script>
 
-<ProtectedRoute>
-  {#snippet children()}
-    <div class="page container">
-      {#if loading}
-        <div class="center">
-          <Spinner size="lg" />
-        </div>
-      {:else if product}
-        <ProductDetail
-          {product}
-          isAdmin={auth.isAdmin}
-          onEdit={handleEdit}
-          onDelete={() => showDeleteModal = true}
-        />
-      {:else}
-        <div class="center">
-          <p>Producto no encontrado.</p>
-        </div>
-      {/if}
+<div class="page container">
+  {#if loading}
+    <div class="center">
+      <Spinner size="lg" />
     </div>
+  {:else if product}
+    <ProductDetail
+      {product}
+      isAdmin={auth.isAdmin}
+      onEdit={handleEdit}
+      onDelete={() => showDeleteModal = true}
+    />
+  {:else}
+    <div class="center">
+      <p>Producto no encontrado.</p>
+    </div>
+  {/if}
+</div>
 
-    <Modal
-      open={showDeleteModal}
-      title="Eliminar producto"
-      onconfirm={confirmDelete}
-      oncancel={() => showDeleteModal = false}
-      confirmText="Eliminar"
-    >
-      <p>¿Estás seguro de que deseas eliminar <strong>{product?.name}</strong>?</p>
-    </Modal>
-  {/snippet}
-</ProtectedRoute>
+<Modal
+  open={showDeleteModal}
+  title="Eliminar producto"
+  onconfirm={confirmDelete}
+  oncancel={() => showDeleteModal = false}
+  confirmText="Eliminar"
+>
+  <p>¿Estás seguro de que deseas eliminar <strong>{product?.name}</strong>?</p>
+</Modal>
 
 <style>
   .page { padding-top: 2rem; padding-bottom: 2rem; }
